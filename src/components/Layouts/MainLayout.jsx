@@ -15,6 +15,7 @@ function MainLayout(props) {
     { name: "theme-purple", bgcolor: "bg-[#6A5ACD]", color: "#6A5ACD" },
     { name: "theme-pink", bgcolor: "bg-[#DB7093]", color: "#DB7093" },
     { name: "theme-brown", bgcolor: "bg-[#8B4513]", color: "#8B4513" },
+     { name: "theme-Burgundy", bgcolor: "bg-[#800020]", color: "#800020" },
   ];
 
   const { theme, setTheme } = useContext(ThemeContext);
