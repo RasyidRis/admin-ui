@@ -3,32 +3,45 @@ import LabeledInput from "../Elements/LabeledInput";
 import CheckBox from "../Elements/CheckBox";
 import Button from "../Elements/Button";
 import { Link } from "react-router-dom";
+import { useState } from "react";
 
-function FormSignIn() {
+function FormSignIn({ onSubmit }) {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    onSubmit(email, password);
+  };
+
   return (
     <>
       {/* form start */}
       <div className="mt-16">
-        <form action="">
+        <form onSubmit={handleSubmit}>
           <div className="mb-6">
             <LabeledInput
               label="Email Address"
               id="email"
+              name="email"
               type="email"
               placeholder="hello@example.com"
-              name="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
             />
           </div>
           <div className="mb-6">
             <LabeledInput
               label="Password"
               id="password"
-              type="password"
-              placeholder="••••••••••••"
               name="password"
+              type="password"
+              placeholder="●●●●●●●●"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
             />
           </div>
-          <div className="mb-3">
+          <div className="mb-3 flex justify-start">
             <CheckBox
               label="Keep me signed in"
               id="status"
@@ -43,7 +56,7 @@ function FormSignIn() {
       {/* teks start */}
       <div className="my-9 px-7 flex flex-col justify-center items-center text-xs text-gray-03">
         <div className="border border-gray-05 w-full"></div>
-        <div className="px-2 bg-special-mainBg absolute">or sign in with</div>
+        <div className="px-2 bg-special-mainBg absolute"> or sign in with</div>
       </div>
       {/* teks end */}
       {/* sign in with google start */}
@@ -78,14 +91,17 @@ function FormSignIn() {
           </span>
         </Button>
       </div>
-    {/* sign in with google end */}
-    {/* link start */}
+      {/* sign in with google end */}
+      {/* link start */}
       <div className="flex justify-center">
-      <Link to="/register" className="text-primary text-sm font-bold">
-        Create an account
-      </Link>
+        <Link to="/register" className="text-primary text-sm font-semibold">
+          Create an account
+        </Link>
       </div>
-    {/* link end */}
+      {/* link end */}
+      {/* link start */}
+      <div></div>
+      {/* link end */}
     </>
   );
 }
